@@ -1,0 +1,113 @@
+reviewiq/
+├── apps/
+│   ├── web/                          # React + Vite frontend
+│   │   ├── public/
+│   │   ├── src/
+│   │   │   ├── api/                  # Axios API calls
+│   │   │   │   ├── reviews.api.ts
+│   │   │   │   ├── replies.api.ts
+│   │   │   │   ├── reports.api.ts
+│   │   │   │   └── auth.api.ts
+│   │   │   ├── components/
+│   │   │   │   ├── ui/               # shadcn/ui base components
+│   │   │   │   ├── reviews/
+│   │   │   │   │   ├── ReviewCard.tsx
+│   │   │   │   │   ├── ReviewList.tsx
+│   │   │   │   │   └── ReplyEditor.tsx
+│   │   │   │   ├── dashboard/
+│   │   │   │   │   ├── SentimentChart.tsx
+│   │   │   │   │   ├── RatingTrend.tsx
+│   │   │   │   │   └── StatsCard.tsx
+│   │   │   │   └── layout/
+│   │   │   │       ├── Sidebar.tsx
+│   │   │   │       ├── Topbar.tsx
+│   │   │   │       └── AppShell.tsx
+│   │   │   ├── hooks/
+│   │   │   │   ├── useReviews.ts
+│   │   │   │   ├── useAuth.ts
+│   │   │   │   └── useReports.ts
+│   │   │   ├── pages/
+│   │   │   │   ├── Dashboard.tsx
+│   │   │   │   ├── Reviews.tsx
+│   │   │   │   ├── Reports.tsx
+│   │   │   │   ├── Settings.tsx
+│   │   │   │   └── Login.tsx
+│   │   │   ├── store/                # Zustand stores
+│   │   │   │   └── auth.store.ts
+│   │   │   ├── lib/
+│   │   │   │   ├── axios.ts          # Axios instance + interceptors
+│   │   │   │   └── utils.ts
+│   │   │   ├── types/
+│   │   │   │   └── index.ts
+│   │   │   ├── App.tsx
+│   │   │   └── main.tsx
+│   │   ├── index.html
+│   │   ├── vite.config.ts
+│   │   ├── tailwind.config.ts
+│   │   ├── tsconfig.json
+│   │   └── package.json
+│   │
+│   └── api/                          # Node.js + Express backend
+│       ├── src/
+│       │   ├── config/
+│       │   │   ├── db.ts             # Drizzle + Supabase connection
+│       │   │   ├── redis.ts          # Upstash Redis client
+│       │   │   └── env.ts            # Zod env validation
+│       │   ├── routes/
+│       │   │   ├── auth.routes.ts
+│       │   │   ├── reviews.routes.ts
+│       │   │   ├── replies.routes.ts
+│       │   │   ├── reports.routes.ts
+│       │   │   └── business.routes.ts
+│       │   ├── controllers/
+│       │   │   ├── auth.controller.ts
+│       │   │   ├── reviews.controller.ts
+│       │   │   ├── replies.controller.ts
+│       │   │   └── reports.controller.ts
+│       │   ├── services/
+│       │   │   ├── google.service.ts     # GMB API — fetch & post reviews
+│       │   │   ├── claude.service.ts     # Anthropic API — reply + sentiment
+│       │   │   ├── email.service.ts      # SendGrid alerts & digests
+│       │   │   └── report.service.ts     # PDF generation via Puppeteer
+│       │   ├── workers/
+│       │   │   ├── review-sync.worker.ts # BullMQ — fetches GMB reviews
+│       │   │   ├── ai-reply.worker.ts    # BullMQ — calls Claude API
+│       │   │   └── report.worker.ts      # BullMQ — weekly report gen
+│       │   ├── queues/
+│       │   │   ├── review.queue.ts       # Queue definitions
+│       │   │   └── report.queue.ts
+│       │   ├── schedulers/
+│       │   │   └── cron.ts               # node-cron jobs (15m sync, Mon report)
+│       │   ├── middleware/
+│       │   │   ├── auth.middleware.ts    # JWT verify
+│       │   │   ├── rateLimit.middleware.ts
+│       │   │   └── error.middleware.ts
+│       │   ├── lib/
+│       │   │   └── passport.ts           # Google OAuth strategy
+│       │   └── index.ts                  # Express app entry point
+│       ├── tsconfig.json
+│       └── package.json
+│
+├── packages/
+│   └── db/                           # Shared Drizzle schema
+│       ├── src/
+│       │   ├── schema/
+│       │   │   ├── users.ts
+│       │   │   ├── business-profiles.ts
+│       │   │   ├── reviews.ts
+│       │   │   ├── ai-replies.ts
+│       │   │   ├── reports.ts
+│       │   │   ├── subscriptions.ts
+│       │   │   ├── competitor-snapshots.ts
+│       │   │   └── index.ts          # Re-exports all tables
+│       │   └── index.ts              # Drizzle client export
+│       ├── drizzle.config.ts
+│       ├── tsconfig.json
+│       └── package.json
+│
+├── .env.example
+├── .gitignore
+├── docker-compose.yml                # Local Postgres + Redis
+├── turbo.json
+├── package.json                      # Root workspace package.json
+└── tsconfig.base.json
